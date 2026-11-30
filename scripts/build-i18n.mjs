@@ -91,10 +91,52 @@ function langSwitch(lang, page, cls) {
   return `<nav class="lang-switch ${cls}" data-lang-switch translate="no" aria-label="${SWITCH_LABEL[lang]}">${items}</nav>`;
 }
 
+
+// Strukturerad data som genereras från sidans innehåll (för Google och AI-tjänster):
+// FAQPage från vanliga frågor och en lista över vandringsleder och badplatser.
+const clean = (s) => norm(s.replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">"));
+function addGeneratedData(doc, lang, page) {
+  const head = doc.querySelector("head");
+  const blocks = [];
+  const faq = doc.querySelectorAll(".faq details");
+  if (faq.length) {
+    blocks.push({
+      "@context": "https://schema.org", "@type": "FAQPage", inLanguage: lang,
+      mainEntity: faq.map((d) => ({
+        "@type": "Question", name: clean(d.querySelector("summary").text),
+        acceptedAnswer: { "@type": "Answer", text: clean(d.querySelector("div").text) },
+      })),
+    });
+  }
+  const places = doc.querySelectorAll(".xp-trail");
+  if (places.length) {
+    blocks.push({
+      "@context": "https://schema.org", "@type": "ItemList", inLanguage: lang,
+      name: clean(doc.querySelector("h1").text),
+      itemListElement: places.map((li, i) => {
+        const foot = li.querySelector(".xp-foot"), meta = li.querySelector(".xp-meta");
+        const desc = li.querySelectorAll("p").filter((p) => !p.classList.contains("xp-meta") && !p.classList.contains("xp-foot"))[0];
+        return {
+          "@type": "ListItem", position: i + 1,
+          item: {
+            "@type": "TouristAttraction", name: clean(li.querySelector("h3").text),
+            description: clean([meta && meta.text, desc && desc.text].filter(Boolean).join(". ")),
+            address: { "@type": "PostalAddress", addressLocality: "Ulricehamn", addressCountry: "SE" },
+          },
+        };
+      }),
+    });
+  }
+  for (const data of blocks) {
+    head.insertAdjacentHTML("beforeend", `  <script type="application/ld+json" data-generated>\n  ${JSON.stringify(data, null, 2).replace(/\n/g, "\n  ")}\n  </script>\n`);
+  }
+}
+
 function processPage(html, lang, page, t) {
   const doc = parse(html, { comment: true, blockTextElements: { script: true, style: true } });
   // Sirvoys bokningsformulär visas på sidans språk
   doc.querySelectorAll("script[data-form-id]").forEach((s) => s.setAttribute("data-lang", lang));
+  doc.querySelectorAll("script[data-generated]").forEach(removeWithSpace);
   const htmlEl = doc.querySelector("html");
   htmlEl.setAttribute("lang", lang);
   if (LANGS[lang].dir) htmlEl.setAttribute("data-root", "../");
@@ -123,7 +165,7 @@ function processPage(html, lang, page, t) {
   const ogLocale = doc.querySelector('meta[property="og:locale"]');
   if (ogLocale) ogLocale.setAttribute("content", LANGS[lang].locale);
 
-  if (lang === "sv") return doc.toString();
+  if (lang === "sv") { addGeneratedData(doc, lang, page); return doc.toString(); }
 
   // Texter
   walkText(doc, (node) => {
@@ -159,6 +201,7 @@ function processPage(html, lang, page, t) {
     if (data.url) data.url = BASE + LANGS[lang].dir;
     s.set_content("\n  " + JSON.stringify(data, null, 2).replace(/\n/g, "\n  ") + "\n  ");
   }
+  addGeneratedData(doc, lang, page);
   return doc.toString();
 }
 
