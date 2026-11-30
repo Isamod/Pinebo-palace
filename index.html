@@ -44,6 +44,12 @@
     "checkoutTime": "11:00",
     "petsAllowed": true,
     "numberOfRooms": 1,
+    "containsPlace": {
+      "@type": "Accommodation",
+      "floorSize": { "@type": "QuantitativeValue", "value": 54, "unitCode": "MTK" },
+      "occupancy": { "@type": "QuantitativeValue", "maxValue": 4 },
+      "petsAllowed": true
+    },
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Ulricehamn",
@@ -59,6 +65,103 @@
       { "@type": "LocationFeatureSpecification", "name": "Gasolgrill på altanen", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Hundvänligt med inhägnad altan", "value": true },
       { "@type": "LocationFeatureSpecification", "name": "Självincheckning via nyckelskåp", "value": true }
+    ]
+  }
+  </script>
+  <script type="application/ld+json" data-generated>
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "inLanguage": "sv",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Var ligger Pinebo Palace?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gästhuset ligger på vår gård i skogen utanför Ulricehamn i Västergötland, precis vid en bäck. Till Borås tar det 30 minuter med bil och till Göteborg 1 timme och 10 minuter. Den exakta adressen får du när du har bokat."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vad kostar det att bo på Pinebo Palace?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Grundpriset är 1 000 kr per natt för hela gästhuset. Bastu och spabad kostar 400 kr första dagen och 200 kr per extra dag. Slutstädning kostar 600 kr. Bokar du direkt hos oss betalar du inga plattformsavgifter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur många får plats i gästhuset?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Gästhuset på 54 kvm passar bäst för 2 personer och har plats för upp till 4 gäster: en dubbelsäng på sovloftet och en bäddsoffa på nedervåningen."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hur fungerar in- och utcheckning?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Incheckning sker från kl. 15:00 och utcheckning senast kl. 11:00. Vi välkomnar dig gärna personligen när vi har möjlighet – annars checkar du smidigt in själv via nyckelskåp."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Får jag ta med hund?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, hundar är varmt välkomna! Altanen runt gästhuset är inhägnad, så du kan ha din hund lös där. På gården ska hunden vara kopplad, och du plockar själv upp efter din hund. Tyvärr kan vi inte ta emot katter på grund av allergi."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Bor värdarna på gården?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, vi bor i ett eget hus på samma gård. Gästhuset ligger avskilt med egen ingång och en altan som vetter bort från vårt bostadshus, så du kan njuta av vistelsen i lugn och ro. På gården bor även våra hundar Bentley och Vera."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Behöver jag ta med sängkläder och handdukar?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Du kan ta med egna eller hyra av oss: sängkläder 80 kr och handdukar 50 kr per set. Bokar du en hel vecka ingår sängkläderna. Lägg till det som tillval när du bokar."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Finns det vandringsleder i närheten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja, det finns många fina vandringsleder inom 20 minuter med bil. Skogen börjar dessutom direkt vid altanen. I gästhuset finns en husmanual och QR-kod med våra bästa tips om området."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Finns det mataffärer i närheten?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ja. Coop ligger 4 minuter bort med bil, Willys 7 minuter och ICA Maxi Stormarknad 10 minuter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Vad händer om jag behöver avboka?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Du kan avboka kostnadsfritt fram till 3 dagar före ankomst. Avbokar du senare än så debiteras hela beloppet."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Måste jag städa själv?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Antingen följer du vår enkla städchecklista, eller så lägger du till slutstädning för 600 kr så sköter vi det."
+        }
+      }
     ]
   }
   </script>
@@ -408,6 +511,18 @@
         <h2>Vanliga frågor om boendet i Ulricehamn</h2>
       </div>
       <div class="faq">
+        <details>
+          <summary>Var ligger Pinebo Palace?</summary>
+          <div><p>Gästhuset ligger på vår gård i skogen utanför Ulricehamn i Västergötland, precis vid en bäck. Till Borås tar det 30 minuter med bil och till Göteborg 1 timme och 10 minuter. Den exakta adressen får du när du har bokat.</p></div>
+        </details>
+        <details>
+          <summary>Vad kostar det att bo på Pinebo Palace?</summary>
+          <div><p>Grundpriset är 1 000 kr per natt för hela gästhuset. Bastu och spabad kostar 400 kr första dagen och 200 kr per extra dag. Slutstädning kostar 600 kr. Bokar du direkt hos oss betalar du inga plattformsavgifter.</p></div>
+        </details>
+        <details>
+          <summary>Hur många får plats i gästhuset?</summary>
+          <div><p>Gästhuset på 54 kvm passar bäst för 2 personer och har plats för upp till 4 gäster: en dubbelsäng på sovloftet och en bäddsoffa på nedervåningen.</p></div>
+        </details>
         <details>
           <summary>Hur fungerar in- och utcheckning?</summary>
           <div><p>Incheckning sker från kl. <span data-cfg="checkin">15:00</span> och utcheckning senast kl. <span data-cfg="checkout">11:00</span>. Vi välkomnar dig gärna personligen när vi har möjlighet – annars checkar du smidigt in själv via nyckelskåp.</p></div>
